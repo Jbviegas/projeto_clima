@@ -12,7 +12,7 @@
 <body>
 
     <div class="container">
-        <h1>🌤️ Previsão do Tempo</h1>
+        <h2>🌤️ Previsão do Tempo</h2><br>
 
         <form id="weatherForm">
             <input type="text" id="cityInput" placeholder="Digite uma cidade..." required>
@@ -21,12 +21,13 @@
 
         <div id="result" class="result hidden">
             <h2 id="cityName"></h2>
-            <p id="date"></p>
-            <i id="weatherIcon" class="wi" style="font-size:60px"></i>
+            <p id="date"></p><br>
+            <i id="weatherIcon" class="wi" style="font-size:30px"></i>
             <p id="temperature"></p>
             <p id="description"></p>
             <p id="wind"></p>
         </div>
+        <div id="forecast" class="forecast"></div>
     </div>
 
     <script src="./assets/js/api.js"></script>
