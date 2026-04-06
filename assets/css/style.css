@@ -6,9 +6,16 @@
 }
 
 body {
-    height: 100vh;
+    height: 110vh;
     background: linear-gradient(135deg, #4facfe, #00f2fe);
     display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.principal{
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
@@ -21,6 +28,7 @@ body {
     max-width: 400px;
     text-align: center;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
 }
 
 h1 {
@@ -92,6 +100,18 @@ body.night {
 .day-name {
     font-weight: bold;
     margin-bottom: 5px;
+}
+
+footer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    gap: 10px;
+    text-align: center;
+    color: #ffffff;
+    height: 100%;
 }
 
 /* Responsivo mobile */

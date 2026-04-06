@@ -10,8 +10,8 @@
 </head>
 
 <body>
-
-    <div class="container">
+<main class="principal">
+    <section class="container">
         <h2>🌤️ Previsão do Tempo</h2><br>
 
         <form id="weatherForm">
@@ -28,7 +28,22 @@
             <p id="wind"></p>
         </div>
         <div id="forecast" class="forecast"></div>
-    </div>
+    </section>
+
+    <!-- ===== FOOTER: AVISOS E ATRIBUIÇÕES ===== -->
+    <footer>
+        <p>
+            🔒 Esta aplicação não coleta, armazena ou compartilha dados pessoais.
+            As buscas são processadas em tempo real e não são registradas.
+        </p>
+        <p>
+            📊 Dados meteorológicos fornecidos por
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>
+            sob licença
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+        </p>
+    </footer>
+</main>
 
     <script src="./assets/js/api.js"></script>
 </body>
