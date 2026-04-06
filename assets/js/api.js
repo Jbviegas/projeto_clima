@@ -88,10 +88,27 @@ async function getWeatherFullData(city) {
 
     const weatherData = await weatherResponse.json();
 
+    // 🔥 pegar a data correta no fuso da cidade
+    const today = new Date().toLocaleDateString("en-CA", {
+        timeZone: weatherData.timezone
+    });
+    // formato en-CA => YYYY-MM-DD (igual ao da API)
+
+    let startIndex = weatherData.daily.time.findIndex(date => date === today);
+    if (startIndex === -1) startIndex = 0; // fallback
+
+    // cria nova previsão começando de hoje
+    const filteredDaily = {
+        time: weatherData.daily.time.slice(startIndex, startIndex + 7),
+        weathercode: weatherData.daily.weathercode.slice(startIndex, startIndex + 7),
+        temperature_2m_max: weatherData.daily.temperature_2m_max.slice(startIndex, startIndex + 7),
+        temperature_2m_min: weatherData.daily.temperature_2m_min.slice(startIndex, startIndex + 7)
+    };
+
     return {
         location: `${name}, ${country}`,
         current: weatherData.current_weather,
-        daily: weatherData.daily
+        daily: filteredDaily
     };
 }
 
@@ -135,10 +152,6 @@ function setBackground(isDay) {
     document.body.className = isDay ? "day" : "night";
 }
 
-function getDayName(dateStr) {
-    return new Date(dateStr)
-        .toLocaleDateString("pt-BR", { weekday: "short" });
-}
 
 function renderForecast(daily) {
     const forecastDiv = document.getElementById("forecast");
@@ -146,16 +159,21 @@ function renderForecast(daily) {
 
     for (let i = 0; i < 7; i++) {
         const [desc, icon] = getWeatherInfo(daily.weathercode[i]);
+        const day = new Date(daily.time[i]).toLocaleDateString("pt-BR", {
+            weekday: "short"
+        });
 
         const card = document.createElement("div");
         card.className = "day-card";
+
         card.innerHTML = `
-            <div class="day-name">${getDayName(daily.time[i])}</div>
+            <div class="day-name">${day}</div>
             <i class="wi ${icon}"></i>
             <div>${desc}</div>
-            <div>⬆️ ${daily.temperature_2m_max[i]}°C</div>
-            <div>⬇️ ${daily.temperature_2m_min[i]}°C</div>
+            <div>🌡️ <b>${daily.temperature_2m_max[i]}°</b></div>
+            <div>❄️ ${daily.temperature_2m_min[i]}°</div>
         `;
+
         forecastDiv.appendChild(card);
     }
 }
